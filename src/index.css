@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-green: #00b050;
+  --color-brand-green-light: #0fd266;
+  --color-brand-gold: #f2c94c;
+  --color-brand-dark: #06160f;
+  --color-brand-darker: #020805;
+  
+  --shadow-premium: 0 18px 45px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 20px rgba(0, 176, 80, 0.4);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-darker text-white antialiased selection:bg-brand-green selection:text-white;
+    background-image: 
+      radial-gradient(900px 520px at 50% 8%, rgba(0, 176, 80, 0.12), transparent 60%),
+      radial-gradient(500px 420px at 85% 92%, rgba(242, 201, 76, 0.08), transparent 62%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70;
+  }
+  .text-gradient-green {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-green to-brand-green-light;
+  }
+}
+
